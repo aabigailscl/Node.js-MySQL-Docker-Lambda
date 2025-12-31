@@ -1,0 +1,265 @@
+openapi: 3.0.3
+info:
+  title: Orders & Products API
+  version: 1.0.0
+  description: API unificada para gestionar órdenes y productos
+servers:
+  - url: http://localhost:3002
+    description: Servidor local unificado
+
+paths:
+  /orders:
+    post:
+      summary: Crear una orden
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - customer_id
+                - items
+              properties:
+                customer_id:
+                  type: integer
+                  example: 1
+                items:
+                  type: array
+                  items:
+                    type: object
+                    required:
+                      - product_id
+                      - qty
+                    properties:
+                      product_id:
+                        type: integer
+                        example: 101
+                      qty:
+                        type: integer
+                        example: 2
+      responses:
+        '201':
+          description: Orden creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+
+    get:
+      summary: Listar / Buscar órdenes
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+          description: Filtrar por estado de la orden (p.ej., confirmed)
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Número máximo de órdenes a retornar
+      responses:
+        '200':
+          description: Lista de órdenes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+
+  /orders/{id}:
+    get:
+      summary: Obtener orden por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Orden encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+
+  /orders/{id}/confirm:
+    post:
+      summary: Confirmar orden
+      parameters:
+        - in: header
+          name: X-Idempotency-Key
+          required: true
+          schema:
+            type: string
+          description: Llave de idempotencia
+      responses:
+        '200':
+          description: Orden confirmada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+
+  /orders/{id}/cancel:
+    post:
+      summary: Cancelar orden
+      responses:
+        '200':
+          description: Orden cancelada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+
+  # PRODUCTS
+  /products:
+    post:
+      summary: Crear producto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - sku
+                - name
+                - price_cents
+                - stock
+              properties:
+                sku:
+                  type: string
+                  example: ADFFF
+                name:
+                  type: string
+                  example: Camiseta
+                price_cents:
+                  type: integer
+                  example: 1599
+                stock:
+                  type: integer
+                  example: 50
+      responses:
+        '201':
+          description: Producto creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+    get:
+      summary: Buscar productos
+      parameters:
+        - in: query
+          name: name
+          schema:
+            type: string
+          description: Nombre del producto
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Número máximo de productos a retornar
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+  /products/{id}:
+    get:
+      summary: Obtener producto por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Producto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+    patch:
+      summary: Actualizar producto
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sku:
+                  type: string
+                name:
+                  type: string
+                price_cents:
+                  type: integer
+                stock:
+                  type: integer
+      responses:
+        '200':
+          description: Producto actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+        customer_id:
+          type: integer
+        status:
+          type: string
+          example: PENDING
+        total_cents:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              product_id:
+                type: integer
+              qty:
+                type: integer
+              unit_price_cents:
+                type: integer
+              subtotal_cents:
+                type: integer
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        sku:
+          type: string
+        name:
+          type: string
+        price_cents:
+          type: integer
+        stock:
+          type: integer

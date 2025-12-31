@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Orders API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-1234-abcdef123456",
+    "description": "Colección de endpoints para la API de órdenes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Orden",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": 1,\n  \"items\": [\n    {\"product_id\": 101, \"qty\": 2},\n    {\"product_id\": 102, \"qty\": 1}\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3002/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Orden por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/orders/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["orders", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar / Buscar Órdenes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/orders?status=confirmed&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["orders"],
+          "query": [
+            { "key": "status", "value": "confirmed" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirmar Orden",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Idempotency-Key", "value": "abc-11234" }
+        ],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": {
+          "raw": "http://localhost:3002/orders/1/confirm",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["orders", "1", "confirm"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancelar Orden",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": {
+          "raw": "http://localhost:3002/orders/1/cancel",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["orders", "1", "cancel"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Products API",
+    "_postman_id": "prod-collection-1234-5678-91011",
+    "description": "Colección para probar los endpoints de Products",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Producto",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"ADFFF\",\n  \"name\": \"Camiseta\",\n  \"price_cents\": 1599,\n  \"stock\": 50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3002/products",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3003",
+          "path": ["products"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Producto",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"ADFFF\",\n  \"name\": \"Camiseta Nueva\",\n  \"price_cents\": 1899,\n  \"stock\": 45\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3002/products/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3003",
+          "path": ["products", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Producto por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/products/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3003",
+          "path": ["products", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar Productos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/products?name=Camiseta&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3003",
+          "path": ["products"],
+          "query": [
+            { "key": "name", "value": "Camiseta" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
