@@ -1,0 +1,54 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+
+# Env files
+.env
+*.env
+
+# Logs
+logs/
+*.log
+*.out
+
+# MacOS
+.DS_Store
+
+# Linux
+*.swp
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker
+docker-compose.override.yml
+docker-compose.override.yaml
+**/tmp/
+**/temp/
+
+# Serverless
+.serverless/
+.serverless_plugins/
+
+# VSCode
+.vscode/
+
+# Build folders
+dist/
+build/
+coverage/
+
+# Misc
+.idea/
+*.iml
+
+# MySQL
+*.sql
+*.db
+
+package-lock.json
+yarn.lock

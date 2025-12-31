@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Orchestrator API",
+    "_postman_id": "f1a2b3c4-d5e6-7890-1234-56789abcdef0",
+    "description": "Colección para probar los endpoints del Orchestrator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear y Confirmar Orden",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Idempotency-Key", "value": "abc-11234" },
+          { "key": "X-Correlation-Id", "value": "req-789" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": 1,\n  \"items\": [\n    { \"product_id\": 2, \"qty\": 3 }\n  ],\n  \"idempotency_key\": \"abc-11234\",\n  \"correlation_id\": \"req-789\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3003/dev/orchestrator/create-and-confirm-order",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3003",
+          "path": ["dev", "orchestrator", "create-and-confirm-order"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

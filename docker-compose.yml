@@ -1,0 +1,59 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_password
+      SERVICE_TOKEN: super-secret-token
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db1/init.sql:/docker-entrypoint-initdb.d/00-init.sql
+      - ./db1/customers/schema.sql:/docker-entrypoint-initdb.d/10-customers-schema.sql
+      - ./db1/customers/seed.sql:/docker-entrypoint-initdb.d/11-customers-seed.sql
+      - ./db1/orders/schema.sql:/docker-entrypoint-initdb.d/20-orders-schema.sql
+      - ./db1/orders/seed.sql:/docker-entrypoint-initdb.d/21-orders-seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  customers-api:
+    build: ./customers-api
+    container_name: customers-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_HOST: mysql
+      DB_USER: app_user
+      DB_PASSWORD: app_password
+      DB_NAME: customers_db
+      SERVICE_TOKEN: super-secret-token
+
+  orders-api:
+    build: ./orders-api
+    container_name: orders-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+      customers-api:
+        condition: service_started
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      DB_HOST: mysql
+      DB_USER: app_user
+      DB_PASSWORD: app_password
+      DB_NAME: orders_db
+      CUSTOMERS_API_BASE: http://customers-api:3001
+      CUSTOMERS_SERVICE_TOKEN: super-secret-token
+
+volumes:
+  mysql_data:
